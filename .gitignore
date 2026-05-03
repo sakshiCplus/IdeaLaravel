@@ -1,5 +1,9 @@
 *.log
 .DS_Store
+.agents
+.ai
+.gemini
+.junie
 .env
 .env.backup
 .env.production
@@ -19,6 +23,7 @@
 /public/storage
 /storage/*.key
 /storage/pail
+/tests/Browser/Screenshots
 /vendor
 _ide_helper.php
 Homestead.json
