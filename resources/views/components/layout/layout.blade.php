@@ -13,10 +13,15 @@
 <body class="bg-background text-foreground">
 <x-nav/>
 
-@if (session('success'))
-    <div class="fixed top-24 right-4 bg-primary text-white/75 px-6 py-3 rounded-xl shadow-lg">
+@session('success')
+    <div
+        x-data="{show: true}"
+        x-init="setTimeout(()=> show = false, 3000)"
+        x-show="show"
+        x-transition.opacity.duration.600ms
+        class="fixed top-24 right-4 bg-primary text-white/75 px-6 py-3 rounded-xl shadow-lg">
         {{ session('success') }}</div>
-@endif
+@endsession
 
 <main class="max-w-7xl mx-auto px-6 py-6">
     {{ $slot }}
