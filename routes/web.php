@@ -10,15 +10,22 @@
 // Route::get('/', fn() => view('welcome'));
 
     Route::redirect('/', '/ideas');
-    Route::get('/ideas', [IdeaController::class, 'index'])->middleware('auth')->name('ideas.index');
-    Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->middleware('auth')->name('ideas.show');
-    Route::post('/ideas/{idea}', [IdeaController::class, 'destroy'])->middleware('auth')->name('ideas.destroy');
-    Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit'])->middleware('auth')->name('ideas.edit');
-    Route::post('/ideas/{idea}/update', [IdeaController::class, 'update'])->middleware('auth')->name('ideas.update');
 
-    Route::get('/register', [RegisteredUserController::class, 'create'])->middleware('guest');
-    Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('guest');
+    Route::middleware('auth')->group(function () {
+        Route::get('/ideas', [IdeaController::class, 'index'])->name('ideas.index');
+        Route::post('/ideas/store', [IdeaController::class, 'store'])->name('ideas.store');
+        Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->name('ideas.show');
+        Route::post('/ideas/{idea}', [IdeaController::class, 'destroy'])->name('ideas.destroy');
+        Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit'])->name('ideas.edit');
+        Route::post('/ideas/{idea}/update', [IdeaController::class, 'update'])->name('ideas.update');
 
-    Route::get('/login', [SessionsController::class, 'create'])->name('login')->middleware('guest');
-    Route::post('/login', [SessionsController::class, 'store'])->middleware('guest');
-    Route::post('/logout', [SessionsController::class, 'destroy'])->middleware('auth');
+        //***SessionController
+        Route::post('/logout', [SessionsController::class, 'destroy'])->name('logout');
+    });
+
+    Route::middleware('guest')->group(function () {
+        Route::get('/register', [RegisteredUserController::class, 'create']);
+        Route::post('/register', [RegisteredUserController::class, 'store']);
+        Route::get('/login', [SessionsController::class, 'create'])->name('login');
+        Route::post('/login', [SessionsController::class, 'store']);
+    });

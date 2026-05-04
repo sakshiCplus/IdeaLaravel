@@ -4,6 +4,7 @@
      x-data="{ show: false, name: @js($name) }"
     x-show="show"
     @open-modal.window="if($event.detail === name) show = true"
+     @close-modal="show = false"
     @keydown.escape.window="show = false"
     x-transition:enter="ease-out duration-250"
     x-transition:enter-start="opacity-0 -translate-y-24 -translate-x-24"
@@ -20,12 +21,17 @@
     tabindex="-1"
      :inert="!show"
 >
-    <x-card is="div" @click.away="show = false">
-        <div>
-            <h2 id="modal-{{ $name }}-title" class="text-2xl font-bold">{{ $title }}</h2>
+    <x-card is="div" @click.away="show = false" class="shadow-xl max-w-2xl w-full max-h-[80dvh] overflow-auto">
+        <div class="flex justify-between items-center">
+            <h2 id="modal-{{ $name }}-title" class="text-2xl font-bold mb-4">{{ $title }}</h2>
+            <button class="border border-border rounded-full p-1 group hover:border-red-500/30 hover:bg-red-300/20">
+                <x-heroicon-c-x-mark
+                    @click="show=false"
+                    class="w-6 cursor-pointer group-hover:fill-red-500/80" />
+            </button>
         </div>
 
-        <div>
+        <div class="mt-4">
             {{ $slot }}
         </div>
     </x-card>

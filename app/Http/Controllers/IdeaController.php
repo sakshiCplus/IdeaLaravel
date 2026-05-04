@@ -10,6 +10,7 @@
     use App\Models\Idea;
     use Illuminate\Http\Request;
     use Illuminate\Support\Facades\Auth;
+    use JetBrains\PhpStorm\NoReturn;
 
     class IdeaController extends Controller
     {
@@ -49,6 +50,7 @@
 
             $ideas = $ideasQuery
                 ->when($status, fn($query, $status) => $query->where('status', $status))
+                ->latest()
                 ->get();
 
             return view('idea.index', [
@@ -62,14 +64,16 @@
 
         }
 
-        public function create()
+        public function create(): void
         {
             //
         }
 
+        #[NoReturn]
         public function store(StoreIdeaRequest $request)
         {
-            //
+           Auth::user()->ideas()->create($request->validated());
+           return to_route('ideas.index')->with('success', 'Idea has been created.');
         }
 
         public function show(Idea $idea)
@@ -82,7 +86,7 @@
             return view('idea.edit', ['idea' => $idea]);
         }
 
-        public function update(UpdateIdeaRequest $request, Idea $idea)
+        public function update(UpdateIdeaRequest $request, Idea $idea): void
         {
             //
         }
