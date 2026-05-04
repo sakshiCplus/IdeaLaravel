@@ -62,12 +62,12 @@
 
         }
 
-        public function create(): void
+        public function create()
         {
             //
         }
 
-        public function store(StoreIdeaRequest $request): void
+        public function store(StoreIdeaRequest $request)
         {
             //
         }
@@ -82,7 +82,7 @@
             return view('idea.edit', ['idea' => $idea]);
         }
 
-        public function update(UpdateIdeaRequest $request, Idea $idea): void
+        public function update(UpdateIdeaRequest $request, Idea $idea)
         {
             //
         }
