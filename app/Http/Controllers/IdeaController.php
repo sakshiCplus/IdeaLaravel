@@ -1,71 +1,99 @@
 <?php
 
-declare(strict_types=1);
+    declare(strict_types=1);
 
-namespace App\Http\Controllers;
+    namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreIdeaRequest;
-use App\Http\Requests\UpdateIdeaRequest;
-use App\Models\Idea;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
+    use App\Http\Requests\StoreIdeaRequest;
+    use App\Http\Requests\UpdateIdeaRequest;
+    use App\IdeaStatus;
+    use App\Models\Idea;
+    use Illuminate\Http\Request;
+    use Illuminate\Support\Facades\Auth;
+    use Illuminate\View\View;
 
-class IdeaController extends Controller
-{
-    /**
-     * Display a listing of the resource.
-     */
-    public function index():View
+    class IdeaController extends Controller
     {
-        $ideas = Auth::user()->ideas()->get();
-        return view('idea.index', ['ideas'=> $ideas]);
-    }
+        /**
+         * Display a listing of the resource.
+         */
+        public function index(Request $request)
+        {
+            $statuses = IdeaStatus::cases();
+            $user = Auth::user();
+            $ideasQuery = $user->ideas();
+            $totalIdeas = $ideasQuery->count();
+            $statusCounts = $user
+                ->ideas()
+                ->selectRaw('status, count(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
+            $status = $request->status;
+           // if (!in_array($status, array_column(IdeaStatus::cases(), 'values'))) {
+            if(!in_array($status, IdeaStatus::values())){
+                $status = null;
+            }
+            $ideas = $ideasQuery
+                ->when($status, fn($query, $status) => $query->where('status', $status))
+                ->get();
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create(): void
-    {
-        //
-    }
+            return view('idea.index', [
+                'statuses' => $statuses,
+                'ideas' => $ideas,
+                'ideasQuery' => $ideasQuery,
+                'statusCounts' => $statusCounts,
+                'totalIdeas' => $totalIdeas,
+                'status' => $status,
+            ]);
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreIdeaRequest $request): void
-    {
-        //
-    }
+        }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Idea $idea): void
-    {
-        //
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Idea $idea): void
-    {
-        //
-    }
+        /**
+         * Show the form for creating a new resource.
+         */
+        public function create(): void
+        {
+            //
+        }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateIdeaRequest $request, Idea $idea): void
-    {
-        //
-    }
+        /**
+         * Store a newly created resource in storage.
+         */
+        public function store(StoreIdeaRequest $request): void
+        {
+            //
+        }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Idea $idea): void
-    {
-        //
+        /**
+         * Display the specified resource.
+         */
+        public function show(Idea $idea): void
+        {
+            //
+        }
+
+        /**
+         * Show the form for editing the specified resource.
+         */
+        public function edit(Idea $idea): void
+        {
+            //
+        }
+
+        /**
+         * Update the specified resource in storage.
+         */
+        public function update(UpdateIdeaRequest $request, Idea $idea): void
+        {
+            //
+        }
+
+        /**
+         * Remove the specified resource from storage.
+         */
+        public function destroy(Idea $idea): void
+        {
+            //
+        }
     }
-}

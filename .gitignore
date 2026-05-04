@@ -3,6 +3,8 @@
 .agents
 .ai
 .gemini
+.cursor
+.zencoder
 .junie
 .env
 .env.backup

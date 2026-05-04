@@ -28,4 +28,10 @@ enum IdeaStatus: string
         };
     }
 
+    public static function values(): array
+    {
+        return array_map(fn($status)=>$status->value, static::cases());
+    }
+
+
 }

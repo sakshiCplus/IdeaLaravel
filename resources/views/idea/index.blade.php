@@ -5,13 +5,14 @@
             <p class="text-muted-foreground text-sm mt-2"> Capture yor thoughts. Make a plan.</p>
         </header>
         <div class="mt-10">
-            <div class="grid md:grid-cols-2 gap-6">
-                @forelse($ideas as $idea)
-                    <x-card :idea="$idea"/>
-                @empty
-                    <h2 class="text-4xl font-bold text-purple-600 ">No ideas at this time</h2>
-                @endforelse
-            </div>
+            {{--  Filter Buttons--}}
+            <x-idea.filter-buttons
+                :status="$status" :statuses="$statuses"
+                :totalIdeas="$totalIdeas" :statusCounts="$statusCounts"/>
+
+            {{--  Group cards data--}}
+            <x-idea.group-cards :ideas="$ideas"/>
+
         </div>
     </div>
 </x-layout>

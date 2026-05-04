@@ -21,3 +21,6 @@
     --color-input: oklch(0.24 0 0);
     --color-muted-foreground: oklch(0.6 0 0);
 }
+.btn-filter{
+    @apply  flex items-center justify-center border w-fit rounded-md text-xs font-semibold px-4 py-2;
+}
