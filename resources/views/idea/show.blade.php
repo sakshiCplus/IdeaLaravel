@@ -28,11 +28,10 @@
 
             <div class="mt-5 ">{{ $idea->description }}</div>
         </div>
-        @if($idea->links)
-            <div class="mt-4">
+            <div class="mt-4 space-y-1">
                 <h4 class="text-xl mb-1.5">Links</h4>
-                <div class="border border-border rounded-lg bg-card p-4 md:text-sm'">
                     @forelse($idea->links as $link)
+                    <div class="border border-border rounded-lg bg-card p-4 md:text-sm">
                         <a href="{{$link}}"
                            target="_blank"
                            class="text-sm text-green-500/60 flex gap-2 hover:text-primary max-w-fit">
@@ -40,12 +39,10 @@
                             <x-heroicon-o-arrow-top-right-on-square class="w-4"/>
                             {{ $link }}
                         </a>
+                    </div>
                     @empty
                         <h3 class="text-3xl text-amber-500">No links at time</h3>
                     @endforelse
-                </div>
             </div>
-        @endif
-
     </div>
 </x-layout.layout>
