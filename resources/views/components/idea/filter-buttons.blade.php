@@ -1,7 +1,7 @@
 <div class="flex  gap-2 mb-6 pl-4">
     <a href="/ideas"
         @class(["btn-filter",
-        'bg-blue-400/50 border-blue-500 pointer-events-none' => !request('status') || $status ===null,
+        'bg-blue-400/50 border-blue-500 pointer-events-none text-blue-200' => !request('status') || $status === null,
         "btn-outlined border-border" => request()->has('status')])
         {{!request('status')?  'aria-disabled=true' : ""}}
     >
