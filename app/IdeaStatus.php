@@ -19,7 +19,7 @@ enum IdeaStatus: string
         };
     }
 
-    public function colors():string
+    public function colors(): string
     {
         return match ($this) {
             self::PENDING => 'text-yellow-500 bg-yellow-500/10 border-yellow-500/20',
@@ -27,11 +27,11 @@ enum IdeaStatus: string
             self::COMPLETED => 'text-green-500 bg-green-500/10 border-green-500/20',
         };
     }
-
-    public static function values(): array
-    {
-        return array_map(fn($status)=>$status->value, static::cases());
-    }
-
+    /*
+        public static function values(): array
+        {
+            return array_map(fn($status)=>$status->value, static::cases());
+        }
+    */
 
 }
