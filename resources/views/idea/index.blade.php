@@ -30,6 +30,8 @@
                 status:'pending',
                 newLink:'',
                 links:[],
+                newStep:'',
+                steps:[],
                 }"
                 method="POST" action="{{ route('ideas.store') }}">
                 @csrf
@@ -43,6 +45,8 @@
                         required
                         autofocus
                     />
+
+
                     <div class="space-y-4">
                         <label for="status" class="lablel">Status</label>
                         <div class="flex gap-x-4 mt-2">
@@ -70,6 +74,49 @@
                             type="textarea"
                             placeholder="Describe here your idea ...." />
 
+                       {{--************* Desde Aqui ********************--}}
+                        <div>
+                            <fieldset class="space-y-3">
+                                <legend class="label">Actionable Steps</legend>
+                              <template x-for="(step, index) in steps">
+                                    <div class="flex gap-x-2 items-center">
+                                        <input name="steps[]"
+                                               x-model="step" class="input"/>
+                                        <button type="button"
+                                                aria-label="Remove link"
+                                                @click="steps.splice(index,1)"
+                                                class="form-muted-icon">
+
+                                            <x-heroicon-c-x-mark
+                                                class="w-4" />
+                                        </button>
+                                    </div>
+                                </template>
+
+                                <div class="flex gap-x-2 items-center">
+                                    <input
+                                        x-model="newStep"
+                                        id="new-step"
+                                        data-test="new-step"
+                                        placeholder="What needs to bed done?"
+                                        class="input flex-1"
+                                        spellcheck="false"
+                                    />
+                                    <button
+                                        type="button"
+                                        @click="steps.push(newStep.trim()); newStep = '';"
+                                        :disabled="newStep.trim().length <= 11"
+                                        class="border border-border rounded-full p-1 group cursor-pointer enabled:hover:border-green-500/30 enabled:hover:bg-green-300/20 disabled:cursor-not-allowed! enabled:hover:text-green-500/80"
+                                        aria-label="Add a new link">
+                                        <x-heroicon-c-x-mark
+                                            class="w-4 rotate-45" />
+                                    </button>
+                                </div>
+                                {{--      <pre x-text="JSON.stringify(links)"></pre>--}}
+                            </fieldset>
+                        </div>
+
+                       {{--******************* Hasta aquí ********************--}}
                         <div>
                             <fieldset class="space-y-3">
                                 <legend class="label">Links</legend>

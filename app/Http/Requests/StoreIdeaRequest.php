@@ -23,7 +23,9 @@ class StoreIdeaRequest extends FormRequest
             'description' => ['required', 'string'],
             'status' => ['required', Rule::enum(IdeaStatus::class)],
             'links' => ['nullable', 'array'],
-            'links.*' => ['url', 'string', 'max:255'],
+            'links.*' => ['url', 'max:255'],
+            'steps' => ['nullable', 'array'],
+            'steps.*' => [ 'string', 'max:255'],
         ];
     }
 }

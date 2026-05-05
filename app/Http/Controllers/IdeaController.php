@@ -61,7 +61,6 @@
                 'totalIdeas' => $totalIdeas,
                 'status' => $status,
             ]);
-
         }
 
         public function create(): void
@@ -73,7 +72,12 @@
         public function store(StoreIdeaRequest $request)
         {
             //dd($request->all());
-           Auth::user()->ideas()->create($request->validated());
+          // Auth::user()->ideas()->create($request->validated());
+          $idea = Auth::user()->ideas()->create($request->safe()->except('steps'));
+          $idea->steps()->createMany(
+            collect($request->steps)->map(
+              fn($step)=>['description'=>$step])
+          );
            return to_route('ideas.index')->with('success', 'Idea has been created.');
         }
 
