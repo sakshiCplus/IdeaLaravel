@@ -24,10 +24,11 @@
     <x-card is="div" @click.away="show = false" class="shadow-xl max-w-2xl w-full max-h-[80dvh] overflow-auto">
         <div class="flex justify-between items-center">
             <h2 id="modal-{{ $name }}-title" class="text-2xl font-bold mb-4">{{ $title }}</h2>
-            <button class="border border-border rounded-full p-1 group hover:border-red-500/30 hover:bg-red-300/20">
+            <button
+                @click="$dispatch('close-modal')"
+                class="border border-border rounded-full p-1 cursor-pointer hover:border-red-500/30 hover:bg-red-300/20 hover:text-red-500/80">
                 <x-heroicon-c-x-mark
-                    @click="show=false"
-                    class="w-6 cursor-pointer group-hover:fill-red-500/80" />
+                    class="w-6" />
             </button>
         </div>
 

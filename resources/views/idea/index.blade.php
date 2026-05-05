@@ -26,7 +26,11 @@
 
         <x-modal name="create-idea" title="New idea">
             <form
-                x-data="{status:'pending'}"
+                x-data="{
+                status:'pending',
+                newLink:'',
+                links:[],
+                }"
                 method="POST" action="{{ route('ideas.store') }}">
                 @csrf
 
@@ -65,7 +69,50 @@
                             name="description"
                             type="textarea"
                             placeholder="Describe here your idea ...." />
+
+                        <div>
+                            <fieldset class="space-y-3">
+                                <legend class="label">Links</legend>
+                                <template x-for="(link, index) in links">
+                                <div class="flex gap-x-2 items-center">
+                                    <input name="links[]"
+                                    x-model="link" class="input"/>
+                                    <button type="button"
+                                            aria-label="Remove link"
+                                            @click="links.splice(index,1)"
+                                            class="form-muted-icon">
+
+                                        <x-heroicon-c-x-mark
+                                            class="w-4" />
+                                    </button>
+                                </div>
+                                </template>
+
+                                <div class="flex gap-x-2 items-center">
+                                    <input
+                                        x-model="newLink"
+                                        type="url"
+                                        id="new-link"
+                                        placeholder="http://example.com"
+                                        autocomplete="url"
+                                        class="input flex-1"
+                                        spellcheck="false"
+                                    />
+                                    <button
+                                        type="button"
+                                        @click="links.push(newLink.trim()); newLink = '';"
+                                        :disabled="newLink.trim().length <= 11"
+                                        class="border border-border rounded-full p-1 group cursor-pointer enabled:hover:border-green-500/30 enabled:hover:bg-green-300/20 disabled:cursor-not-allowed! enabled:hover:text-green-500/80"
+                                    aria-label="Add a new link">
+                                        <x-heroicon-c-x-mark
+                                            class="w-4 rotate-45" />
+                                    </button>
+                                </div>
+                          {{--      <pre x-text="JSON.stringify(links)"></pre>--}}
+                            </fieldset>
+                        </div>
                     </div>
+
                 </div>
                 <div class="flex justify-end gap-x-5 mt-4 pr-4">
                     <button type="button"  @click="$dispatch('close-modal')"

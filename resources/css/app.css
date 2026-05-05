@@ -22,5 +22,8 @@
     --color-muted-foreground: oklch(0.6 0 0);
 }
 .btn-filter{
-    @apply  flex items-center justify-center border w-fit rounded-md text-xs font-semibold px-4 py-2;
+    @apply  flex items-center justify-center border w-fit rounded-md text-xs font-semibold px-4 py-2 ;
+}
+.btn-filter-hover{
+    @apply border-border hover:text-white/80 hover:border-white/30 ;
 }
