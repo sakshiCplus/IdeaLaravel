@@ -1,14 +1,16 @@
 <?php
 
-  namespace App\Http\Controllers;
+declare(strict_types=1);
 
-  use App\Models\Step;
+namespace App\Http\Controllers;
 
-  class StepController extends Controller
+use App\Models\Step;
+
+class StepController extends Controller
+{
+  public function update(Step $step)
   {
-    public function update(Step $step)
-    {
-      $step->update(['completed' => !$step->completed]);
-      return back();
-    }
+    $step->update(['completed' => !$step->completed]);
+    return back();
   }
+}
