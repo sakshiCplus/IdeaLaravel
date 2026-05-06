@@ -4,6 +4,7 @@
 
     namespace App\Http\Controllers;
 
+    use App\Actions\CreateIdea;
     use App\Http\Requests\StoreIdeaRequest;
     use App\Http\Requests\UpdateIdeaRequest;
     use App\IdeaStatus;
@@ -72,15 +73,22 @@
         public function store(StoreIdeaRequest $request)
         {
             //dd($request->all());
-          // Auth::user()->ideas()->create($request->validated());
-          $idea = Auth::user()->ideas()->create($request->safe()->except('steps', 'image'));
+
+          (new CreateIdea)->handle($request->safe()->all());
+/*
+          Auth::user()->ideas()->create($request->validated());
+
+
+         $idea = Auth::user()->ideas()->create($request->safe()->except('steps', 'image'));
+
+
           $idea->steps()->createMany(
             collect($request->steps)->map(
               fn($step)=>['description'=>$step])
           );
 
           $imagePath = $request->image->store('ideas', 'public');
-          $idea->update(['image_path' => $imagePath]);
+          $idea->update(['image_path' => $imagePath]);*/
 
            return to_route('ideas.index')->with('success', 'Idea has been created.');
         }

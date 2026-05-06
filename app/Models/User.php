@@ -18,7 +18,7 @@ use Override;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
+
     use HasFactory, Notifiable;
 
     public function ideas(): HasMany
