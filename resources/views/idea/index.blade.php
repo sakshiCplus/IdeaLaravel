@@ -57,7 +57,7 @@
                 <button
                   type="button"
                   @click="status = @js($status->value)"
-                  class="flex items-center justify-center gap-2 rounded-xl py-1 flex-1  border text-xs cursor-pointer {{ $status->colors() }}"
+                  class="flex items-center justify-center gap-2 rounded-xl py-1 flex-1  border text-xs cursor-pointer {{ $status->tagColors() }}"
                   :data-activated="status === @js($status->value)">
 
                   {{--!!  Take care, variable into x-component directly causes error --}}

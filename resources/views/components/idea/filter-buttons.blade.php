@@ -12,7 +12,7 @@
         <a href="/ideas{{request('status') !== $status->value ?"?status=". $status->value : ""}}"
             @class([
                 "btn-filter",
-                 request('status') === $status->value ? $status->colors() :"btn-filter-hover",
+                 request('status') === $status->value ? $status->tagColors() :"btn-filter-hover",
             ])>
             <x-heroicon-o-x-mark @class(["w-3 mr-2", 'hidden'=>request('status') !== $status->value ])/>
 
