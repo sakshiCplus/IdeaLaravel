@@ -64,8 +64,8 @@
 
                   <span
                     :class="status === @js($status->value) ? 'w-5 visible ' : 'w-0 invisible'">
-                                        <x-heroicon-o-check-badge/>
-                                    </span>
+                    <x-heroicon-o-check-badge/>
+                  </span>
                   {{ $status->label() }}
                 </button>
               @endforeach
@@ -79,30 +79,30 @@
               placeholder="Describe here your idea ...."/>
 
 
-              <p id="error-message" class="text-red-500 text-sm mt-2 hidden"></p>
+            <p id="error-message" class="text-red-500 text-sm mt-2 hidden"></p>
 
-                      <div id="drop-area" class="mt-2 flex justify-center rounded-lg border border-dashed border-border px-6 py-10">
-                          <div class="text-center">
-                              <svg viewBox="0 0 24 24" fill="currentColor" data-slot="icon" aria-hidden="true" class="mx-auto size-12 text-muted-foreground">
-                                  <path d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z" clip-rule="evenodd" fill-rule="evenodd" />
-                              </svg>
-                              <img id="preview" class="mx-auto mb-4 hidden w-40 h-40 object-cover rounded-lg" />
-                              <div class="mt-4 flex text-sm/6 text-gray-600">
-                                  <label for="image" class="relative cursor-pointer rounded-md bg-transparent font-semibold text-indigo-600/70 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:text-indigo-500">
-                                      <span>Upload a file</span>
-                                      <input id="image-input" type="file" name="image" class="sr-only" accept="image/*" />
-                                  </label>
-                                  <p class="pl-1">or drag and drop</p>
-                              </div>
-                              <p class="text-xs/5 text-gray-600">PNG, JPG, GIF, SVG up to 5MB</p>
-                          </div>
-                      </div>
-
-
-
-
-
-
+            <div id="drop-area"
+                 class="mt-2 flex justify-center rounded-lg border border-dashed border-border px-6 py-10">
+              <div class="text-center">
+                <svg viewBox="0 0 24 24" fill="currentColor" data-slot="icon" aria-hidden="true"
+                     class="mx-auto size-12 text-muted-foreground">
+                  <path
+                    d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z"
+                    clip-rule="evenodd" fill-rule="evenodd"/>
+                </svg>
+                <img id="preview" class="mx-auto mb-4 hidden w-40 h-40 object-cover rounded-lg"/>
+                <div class="mt-4 flex text-sm/6 text-gray-600">
+                  <label for="image"
+                         class="relative cursor-pointer rounded-md bg-transparent font-semibold text-indigo-600/70 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:text-indigo-500">
+                    <span>Upload a file</span>
+                    <input id="image-input" type="file" name="image" class="sr-only"
+                           accept="image/*"/>
+                  </label>
+                  <p class="pl-1">or drag and drop</p>
+                </div>
+                <p class="text-xs/5 text-gray-600">PNG, JPG, GIF, SVG up to 5MB</p>
+              </div>
+            </div>
 
 
             {{--************* STEPS FROM HERE ********************--}}
@@ -133,99 +133,98 @@
   </div>
 </x-layout>
 <script>
-    const dropArea = document.getElementById("drop-area")
-    const fileInput = document.getElementById("image-input")
-    const preview = document.getElementById("preview")
-    const array = ["dragenter", "dragover", "dragleave", "drop"]
-    const errorMsg = document.getElementById("error-message")
-    const svg = dropArea.querySelector("svg")
-    const maxSize = 5 * 1024 * 1024
-    const maxWidth = 1920
-    const maxHeight = 1080
+  const dropArea = document.getElementById("drop-area")
+  const fileInput = document.getElementById("image-input")
+  const preview = document.getElementById("preview")
+  const array = ["dragenter", "dragover", "dragleave", "drop"]
+  const errorMsg = document.getElementById("error-message")
+  const svg = dropArea.querySelector("svg")
+  const maxSize = 5 * 1024 * 1024
+  const maxWidth = 1920
+  const maxHeight = 1600
 
 
-    function showError(message) {
-        if (!errorMsg) return;
-        errorMsg.textContent = message;
-        errorMsg.classList.remove("hidden");
-        preview.src = "";
-        preview.classList.add("hidden")
+  function showError(message) {
+    if (!errorMsg) return;
+    errorMsg.textContent = message;
+    errorMsg.classList.remove("hidden");
+    preview.src = "";
+    preview.classList.add("hidden")
+  }
+
+  function clearError() {
+    if (!errorMsg) return;
+    errorMsg.classList.add("hidden");
+  }
+
+  function resetInput() {
+    fileInput.value = "";
+  }
+
+
+  array.forEach(eventName => {
+    dropArea.addEventListener(eventName, e => e.preventDefault())
+  })
+
+  dropArea.addEventListener("drop", (e) => {
+    const file = e.dataTransfer.files[0]
+    showPreview(file)
+  })
+
+  dropArea.addEventListener("click", () => {
+    fileInput.click()
+  })
+
+  dropArea.addEventListener("dragover", () => {
+    dropArea.classList.add("bg-gray-100/5", "border-white/30")
+  })
+
+  dropArea.addEventListener("dragleave", () => {
+    dropArea.classList.remove("bg-gray-100/5", "border-white/30")
+  })
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0]
+    showPreview(file)
+  })
+
+  function showPreview(file) {
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      showError("Only file images are allowed");
+      resetInput();
+      return;
     }
 
-    function clearError() {
-        if (!errorMsg) return;
-        errorMsg.classList.add("hidden");
-    }
+    const reader = new FileReader();
 
-    function resetInput() {
-        fileInput.value = "";
-    }
+    reader.onload = function (e) {
+      const img = new Image();
 
+      img.onload = function () {
+        const width = img.width;
+        const height = img.height;
 
-
-    array.forEach(eventName => {
-        dropArea.addEventListener(eventName, e => e.preventDefault())
-    })
-
-    dropArea.addEventListener("drop", (e) => {
-        const file = e.dataTransfer.files[0]
-        showPreview(file)
-    })
-
-    dropArea.addEventListener("click", () => {
-        fileInput.click()
-    })
-
-    dropArea.addEventListener("dragover", () => {
-        dropArea.classList.add("bg-gray-100/5", "border-white/30")
-    })
-
-    dropArea.addEventListener("dragleave", () => {
-        dropArea.classList.remove("bg-gray-100/5", "border-white/30")
-    })
-
-    fileInput.addEventListener("change", () => {
-        const file = fileInput.files[0]
-        showPreview(file)
-    })
-    function showPreview(file) {
-        if (!file) return;
-
-        if (!file.type.startsWith("image/")) {
-            showError("Only file images are allowed");
-            resetInput();
-            return;
+        if (width > maxWidth || height > maxHeight) {
+          showError(`The image is bigger than is allowed : ${maxWidth}x${maxHeight}px`);
+          resetInput();
+          return;
         }
 
-        const reader = new FileReader();
+        preview.src = e.target.result;
+        preview.classList.remove("hidden")
 
-        reader.onload = function (e) {
-            const img = new Image();
+        if (svg) svg.classList.add("hidden");
 
-            img.onload = function () {
-                const width = img.width;
-                const height = img.height;
+        clearError()
+      }
+      img.src = e.target.result;
 
-                if (width > maxWidth || height > maxHeight) {
-                    showError(`The image is bigger than is allowed : ${maxWidth}x${maxHeight}px`);
-                    resetInput();
-                    return;
-                }
-
-                preview.src = e.target.result;
-                preview.classList.remove("hidden")
-
-                if (svg) svg.classList.add("hidden");
-
-                clearError()
-            }
-            img.src = e.target.result;
-
-        }
-
-        reader.readAsDataURL(file);
     }
 
+    reader.readAsDataURL(file);
+  }
 
 
 </script>
