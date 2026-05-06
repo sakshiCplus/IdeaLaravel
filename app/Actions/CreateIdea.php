@@ -1,38 +1,43 @@
 <?php
 
-  namespace App\Actions;
+namespace App\Actions;
 
-  use App\Models\Idea;
-  use App\Models\User;
-  use Illuminate\Support\Facades\Auth;
-  use Illuminate\Support\Facades\DB;
+use App\Models\Idea;
+use App\Models\User;
+use Illuminate\Container\Attributes\CurrentUser;
 
-  class CreateIdea
+// use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+class CreateIdea
+{
+  public function __construct(#[CurrentUser()] protected User $user)
+  {
+    //
+  }
+
+
+  public function handle(array $attributes)
   {
 
+    //$user ??= Auth::user();
 
-    public function handle(array $attributes, ?User $user = null)
-    {
-
-      $user ??= Auth::user();
-
-      $data = collect($attributes)->only([
-        'title','description', 'status', 'links',
-      ])->toArray();
+    $data = collect($attributes)->only([
+      'title', 'description', 'status', 'links',
+    ])->toArray();
 
 
-      if($attributes['image'] ?? false){
-        $data['image_path'] = $attributes['image']->store('ideas', 'public');
-     }
-
-
-      DB::transaction(function () use ($user, $data) {
-      $idea = $user->ideas()->create($data);
-
-      $steps =collect($attributes['steps'] ?? [])->map(fn($step) => ['description' => $step]);
-
-      $idea->steps()->createMany($steps);
-      });
-
+    if ($attributes['image'] ?? false) {
+      $data['image_path'] = $attributes['image']->store('ideas', 'public');
     }
+
+    $steps = collect($attributes['steps'] ?? [])->map(fn($step) => ['description' => $step]);
+
+    DB::transaction(function () use ($data, $steps) {
+
+      $idea = $this->user->ideas()->create($data);
+      $idea->steps()->createMany($steps);
+
+    });
   }
+}

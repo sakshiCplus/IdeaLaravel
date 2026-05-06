@@ -3,7 +3,7 @@
     'legend',
     'element',
     'placeholder',
-    'type' => 'text',
+    'dataType' => 'text',
     'autocomplete' =>null,
 ])
 
@@ -11,7 +11,7 @@
  $items = $element.'s';
  $newItem = 'new'.ucwords($element);
  if($element === 'link'){
-   $type = 'url';
+   $dataType = 'url';
    $autocomplete = "autocomplete=url spellcheck=false";
  }
  @endphp
@@ -42,10 +42,11 @@
     <div class="flex gap-x-2 items-center">
       <input
         x-model="{{ $newItem }}"
-        type="{{ $type }}"
+        type="{{$dataType}}"
         id="new-{{ $element }}"
         data-test="new-{{ $element }}"
         placeholder="{{ $placeholder }}"
+        data-control
         {{ $autocomplete }}
         class="input flex-1"
         spellcheck="false"
@@ -53,13 +54,34 @@
 
       <button
         type="button"
-        x-on:click="{{ $items }}.push({{ $newItem }}.trim()); {{ $newItem }} = '';"
-        x-bind:disabled="!{{ $newItem }}.trim().length"
-        class="border border-border rounded-full p-1 group cursor-pointer enabled:hover:border-green-500/30 enabled:hover:bg-green-300/20 disabled:cursor-not-allowed! enabled:hover:text-green-500/80"
-        aria-label="Add new {{ $element }}"
-      >
-        <x-heroicon-c-x-mark class="w-4 rotate-45"/>
+        @click="
+           if ('{{ $element }}' !== 'link') {
+            {{ $items }}.push({{ $newItem }}.trim());
+            {{ $newItem }} = '';
+            return;
+        }
+
+          const val = {{ $newItem }}.trim();
+          if (!/^https?:\/\/.+$/i.test(val)) {
+              alert('URL inválida');
+              return;
+          }
+          {{ $items }}.push(val);
+          {{ $newItem }} = '';
+       "
+        :disabled="!{{$newItem}}.trim().length"
+        data-plus
+      class="
+      border border-border rounded-full p-1 group cursor-pointer
+      enabled:hover:border-green-500/30 enabled:hover:bg-green-300/20
+      disabled:cursor-not-allowed! enabled:hover:text-green-500/80">
+      <x-heroicon-c-x-mark class="w-4 rotate-45"/>
       </button>
+
+
+
+
+
     </div>
   </fieldset>
 </div>

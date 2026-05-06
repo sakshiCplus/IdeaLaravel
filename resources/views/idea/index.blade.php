@@ -62,6 +62,7 @@
 
                   {{--!!  Take care, variable into x-component directly causes error --}}
 
+
                   <span
                     :class="status === @js($status->value) ? 'w-5 visible ' : 'w-0 invisible'">
                     <x-heroicon-o-check-badge/>
@@ -77,7 +78,6 @@
               name="description"
               type="textarea"
               placeholder="Describe here your idea ...."/>
-
 
             <p id="error-message" class="text-red-500 text-sm mt-2 hidden"></p>
 
@@ -122,109 +122,21 @@
 
         </div>
         <div class="flex justify-end gap-x-5 mt-4 pr-4">
-          <button type="button" @click="$dispatch('close-modal')"
-                  class="btn btn-outlined font-bold hover:text-red-500/70 hover:font-extrabold">
+          <button
+            type="button"
+            @click="$dispatch('close-modal')"
+            class="btn btn-outlined font-bold hover:text-red-500/70 hover:font-extrabold"
+          >
             Cancel
           </button>
-          <button type="submit" class="btn">Create</button>
+          <button id="create-button" type="submit" class="btn disabled:bg-amber-400"  >
+            Create
+          </button>
         </div>
       </form>
     </x-modal>
   </div>
 </x-layout>
-<script>
-  const dropArea = document.getElementById("drop-area")
-  const fileInput = document.getElementById("image-input")
-  const preview = document.getElementById("preview")
-  const array = ["dragenter", "dragover", "dragleave", "drop"]
-  const errorMsg = document.getElementById("error-message")
-  const svg = dropArea.querySelector("svg")
-  const maxSize = 5 * 1024 * 1024
-  const maxWidth = 1920
-  const maxHeight = 1600
 
 
-  function showError(message) {
-    if (!errorMsg) return;
-    errorMsg.textContent = message;
-    errorMsg.classList.remove("hidden");
-    preview.src = "";
-    preview.classList.add("hidden")
-  }
-
-  function clearError() {
-    if (!errorMsg) return;
-    errorMsg.classList.add("hidden");
-  }
-
-  function resetInput() {
-    fileInput.value = "";
-  }
-
-
-  array.forEach(eventName => {
-    dropArea.addEventListener(eventName, e => e.preventDefault())
-  })
-
-  dropArea.addEventListener("drop", (e) => {
-    const file = e.dataTransfer.files[0]
-    showPreview(file)
-  })
-
-  dropArea.addEventListener("click", () => {
-    fileInput.click()
-  })
-
-  dropArea.addEventListener("dragover", () => {
-    dropArea.classList.add("bg-gray-100/5", "border-white/30")
-  })
-
-  dropArea.addEventListener("dragleave", () => {
-    dropArea.classList.remove("bg-gray-100/5", "border-white/30")
-  })
-
-  fileInput.addEventListener("change", () => {
-    const file = fileInput.files[0]
-    showPreview(file)
-  })
-
-  function showPreview(file) {
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      showError("Only file images are allowed");
-      resetInput();
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function (e) {
-      const img = new Image();
-
-      img.onload = function () {
-        const width = img.width;
-        const height = img.height;
-
-        if (width > maxWidth || height > maxHeight) {
-          showError(`The image is bigger than is allowed : ${maxWidth}x${maxHeight}px`);
-          resetInput();
-          return;
-        }
-
-        preview.src = e.target.result;
-        preview.classList.remove("hidden")
-
-        if (svg) svg.classList.add("hidden");
-
-        clearError()
-      }
-      img.src = e.target.result;
-
-    }
-
-    reader.readAsDataURL(file);
-  }
-
-
-</script>
+@vite('resources/js/uploader.js')

@@ -19,15 +19,13 @@
     </div>
     <h3 class="text-foreground text-lg mb-3">{{$idea->title}}</h3>
 
-      @if($idea->image_path)
+    @if($idea->image_path)
 
-        {{--  <div class="rounded-lg overflow-hidden w-full h-[30rem] bg-cover bg-center"
-               style="background-image: url('{{ asset('storage/' . $idea->image_path) }}');">
-          </div>--}}
-<div class="rounded-lg overflow-hidden ">
-           <img src="{{asset('storage/'.$idea->image_path)}}" alt=""  class="w-2/3 mx-auto mb-2 rounded-lg">
-          </div>
-      @endif
+      <div class="rounded-lg overflow-hidden ">
+        <img src="{{asset('storage/'.$idea->image_path)}}" alt=""
+             class="w-full h-auto aspect-video mx-auto mb-2 rounded-lg">
+      </div>
+    @endif
 
     <div @class(['border border-border rounded-lg bg-card p-4 md:text-sm']) >
       <div class="flex items-center gap-2">

@@ -70,10 +70,10 @@
         }
 
         #[NoReturn]
-        public function store(StoreIdeaRequest $request)
+        public function store(StoreIdeaRequest $request, CreateIdea $action)
         {
 
-          (new CreateIdea)->handle($request->all());
+        $action->handle($request->safe()->all());
 
            return to_route('ideas.index')->with('success', 'Idea has been created.');
         }
