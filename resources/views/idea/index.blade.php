@@ -109,12 +109,22 @@
           </div>
         </div>
         <div class="flex justify-end gap-x-5 mt-4 pr-4">
+          {{-- *** BOTONES  ***  --}}
+
+                {{--? *** info buttons *** --}}
           <button
             id="warning"
-            class="bg-red-300/20 w-fit border border-red-600/50 px-2 py-1 rounded-md text-red-500 disabled:hidden"
+            class="bg-green-300/20 w-fit border border-green-600/50 px-2 py-1 rounded-md text-green-500 pointer-events-none disabled:hidden"
             disabled>
-            🟡 There are some field that requires your attention. 🟡
+              🟢 &nbsp; Don't forget push plus button to save &nbsp;  🟢 {{-- can change text but don't remove  --}}
           </button>
+          <button
+            id="warn-steps"
+            class="bg-red-300/20 w-fit border border-red-600/50 px-2 py-1 rounded-md text-red-500 pointer-events-none disabled:hidden"
+            disabled>
+            🟡 this is the links and steps warn  🟡
+          </button>
+              {{--? *** Action Buttons *** --}}
           <button
             type="button"
             @click="$dispatch('close-modal')"
