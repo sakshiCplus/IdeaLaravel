@@ -2,7 +2,6 @@
 
 namespace App\Actions;
 
-use App\Models\Idea;
 use App\Models\User;
 use Illuminate\Container\Attributes\CurrentUser;
 
@@ -19,8 +18,6 @@ class CreateIdea
 
   public function handle(array $attributes)
   {
-
-    //$user ??= Auth::user();
 
     $data = collect($attributes)->only([
       'title', 'description', 'status', 'links',

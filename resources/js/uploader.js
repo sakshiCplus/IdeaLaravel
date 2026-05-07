@@ -4,39 +4,30 @@ const preview = document.getElementById("preview")
 const errorMsg = document.getElementById("error-message")
 const svg = dropArea.querySelector("svg")
 
-
-const dataControl = document.querySelectorAll("input[data-control]")
+const dataInputs = document.querySelectorAll("input[data-control]")
 const dataPlus = document.querySelectorAll("button[data-plus]")
 const createBtn = document.getElementById("create-button")
 
-let cantidad = 0;
-console.log(dataPlus)
 
-function checkState(valor){
 
-  //console.log(cantidad)
-  createBtn.disabled = valor > 0
+function updateButton() {
+  createBtn.disabled = [...dataInputs].some(input => input.value.trim() !== '')
+}
 
+function checkUlr(texto) {
+  const isUrl = /^(https?:\/\/)?([\w-]+\.)+[\w]{2,}(\/\S*)?$/i;
+  document.getElementById('button-link').disabled = !isUrl.test(texto)
 
 }
 
+dataInputs.forEach(input => input.addEventListener('input', ()=> {
+    updateButton()
+  if(input.id==='new-link')
+    checkUlr(input.value)
+  }
+));
 
-dataPlus.forEach((el, index) => {
-  el.addEventListener("click", ()=>
-  {
-    console.dir( dataControl[index])
-    cantidad = cantidad + dataControl[index].value.length
-    console.log(cantidad)
-    checkState(0)
-  })
-})
-
-
-dataControl.forEach((item) => {
-  item.addEventListener("input", (e) => {
-  checkState(e.target.value.length)
-  })
-})
+dataPlus.forEach(btn => btn.addEventListener('click', updateButton))
 
 
 // Parámetros de validación

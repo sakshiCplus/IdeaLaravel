@@ -10,7 +10,7 @@
 @php
  $items = $element.'s';
  $newItem = 'new'.ucwords($element);
- if($element === 'link'){
+ if($element == 'link'){
    $dataType = 'url';
    $autocomplete = "autocomplete=url spellcheck=false";
  }
@@ -49,25 +49,14 @@
         data-control
         {{ $autocomplete }}
         class="input flex-1"
-        spellcheck="false"
       />
 
       <button
         type="button"
+        id="button-{{ $element }}"
         @click="
-           if ('{{ $element }}' !== 'link') {
             {{ $items }}.push({{ $newItem }}.trim());
-            {{ $newItem }} = '';
-            return;
-        }
-
-          const val = {{ $newItem }}.trim();
-          if (!/^https?:\/\/.+$/i.test(val)) {
-              alert('URL inválida');
-              return;
-          }
-          {{ $items }}.push(val);
-          {{ $newItem }} = '';
+            {{ $newItem }} = ''
        "
         :disabled="!{{$newItem}}.trim().length"
         data-plus
@@ -77,10 +66,6 @@
       disabled:cursor-not-allowed! enabled:hover:text-green-500/80">
       <x-heroicon-c-x-mark class="w-4 rotate-45"/>
       </button>
-
-
-
-
 
     </div>
   </fieldset>

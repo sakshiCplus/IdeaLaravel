@@ -119,7 +119,6 @@
               placeholder="http://example.com"
             />
           </div>
-
         </div>
         <div class="flex justify-end gap-x-5 mt-4 pr-4">
           <button
