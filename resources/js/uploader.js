@@ -1,34 +1,38 @@
+// noinspection SpellCheckingInspection
+
 const dropArea = document.getElementById("drop-area")
 const fileInput = document.getElementById("image-input")
 const preview = document.getElementById("preview")
 const errorMsg = document.getElementById("error-message")
 const svg = dropArea.querySelector("svg")
 
-const dataInputs = document.querySelectorAll("input[data-control]")
-const dataPlus = document.querySelectorAll("button[data-plus]")
+const stepAndLinks = document.querySelectorAll("input[data-control]")
+const btnsPlus = document.querySelectorAll("button[data-plus]")
 const createBtn = document.getElementById("create-button")
+const requiredos = document.querySelectorAll("[required]")
 
+const intText = ['title', 'description']
 
+console.log(requiredos)
 
 function updateButton() {
-  createBtn.disabled = [...dataInputs].some(input => input.value.trim() !== '')
+  createBtn.disabled  = [...stepAndLinks].some(input => input.value.trim() !== '') || [...requiredos].some(input => input.value.trim() === '')
 }
 
 function checkUlr(texto) {
   const isUrl = /^(https?:\/\/)?([\w-]+\.)+[\w]{2,}(\/\S*)?$/i;
   document.getElementById('button-link').disabled = !isUrl.test(texto)
-
 }
 
-dataInputs.forEach(input => input.addEventListener('input', ()=> {
+stepAndLinks.forEach(input => input.addEventListener('input', ()=> {
     updateButton()
   if(input.id==='new-link')
     checkUlr(input.value)
   }
 ));
 
-dataPlus.forEach(btn => btn.addEventListener('click', updateButton))
-
+btnsPlus.forEach(btn => btn.addEventListener('click', updateButton))
+updateButton()
 
 // Parámetros de validación
 const MAX_SIZE = 5 * 1024 * 1024

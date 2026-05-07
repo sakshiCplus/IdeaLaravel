@@ -13,18 +13,6 @@
       class="mt-10 cursor-pointer h-32 w-full text-left">
       <p>What's the idea?</p>
     </x-card>
-
-    {{-- *** MAIN CONTENT *** --}}
-    <div class="mt-10">
-      {{-- *** Filter Buttons *** --}}
-      <x-idea.filter-buttons
-        :status="$status" :statuses="$statuses"
-        :totalIdeas="$totalIdeas" :statusCounts="$statusCounts"/>
-
-      {{-- *** GROUP CARDS DATA ***--}}
-      <x-idea.group-cards :ideas="$ideas"/>
-    </div>
-
     {{-- *** MODAL *** --}}
     <x-modal name="create-idea" title="New idea">
       <form
@@ -60,8 +48,7 @@
                   class="flex items-center justify-center gap-2 rounded-xl py-1 flex-1  border text-xs cursor-pointer {{ $status->tagColors() }}"
                   :data-activated="status === @js($status->value)">
 
-                  {{--!!  Take care, variable into x-component directly causes error --}}
-
+                  {{--!!  Take care, variable inside x-component directly causes error --}}
 
                   <span
                     :class="status === @js($status->value) ? 'w-5 visible ' : 'w-0 invisible'">
@@ -77,6 +64,7 @@
               label="Description"
               name="description"
               type="textarea"
+              required
               placeholder="Describe here your idea ...."/>
 
             <p id="error-message" class="text-red-500 text-sm mt-2 hidden"></p>
@@ -134,6 +122,19 @@
         </div>
       </form>
     </x-modal>
+
+    {{-- *** MAIN CONTENT *** --}}
+    <div class="mt-10">
+      {{-- *** Filter Buttons *** --}}
+      <x-idea.filter-buttons
+        :status="$status" :statuses="$statuses"
+        :totalIdeas="$totalIdeas" :statusCounts="$statusCounts"/>
+
+      {{-- *** GROUP CARDS DATA ***--}}
+      <x-idea.group-cards :ideas="$ideas"/>
+    </div>
+
+
   </div>
 </x-layout>
 
