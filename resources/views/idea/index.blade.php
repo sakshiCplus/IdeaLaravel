@@ -14,7 +14,7 @@
       <p>What's the idea?</p>
     </x-card>
     {{-- *** MODAL *** --}}
-    <x-modal name="create-idea" title="New idea">
+    <x-modal name="create-idea" title="New Idea">
       <form
         x-data="{
                 status:'pending',
@@ -110,13 +110,23 @@
         </div>
         <div class="flex justify-end gap-x-5 mt-4 pr-4">
           <button
+            id="warning"
+            class="bg-red-300/20 w-fit border border-red-600/50 px-2 py-1 rounded-md text-red-500 disabled:hidden"
+            disabled>
+            🟡 There are some field that requires your attention. 🟡
+          </button>
+          <button
             type="button"
             @click="$dispatch('close-modal')"
             class="btn btn-outlined font-bold hover:text-red-500/70 hover:font-extrabold"
           >
             Cancel
           </button>
-          <button id="create-button" type="submit" class="btn disabled:bg-amber-400"  >
+          <button id="create-button"
+                  type="submit"
+                  class="btn disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled
+          >
             Create
           </button>
         </div>

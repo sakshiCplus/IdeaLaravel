@@ -10,31 +10,40 @@ const stepAndLinks = document.querySelectorAll("input[data-control]")
 const btnsPlus = document.querySelectorAll("button[data-plus]")
 const createBtn = document.getElementById("create-button")
 const requiredos = document.querySelectorAll("[required]")
+const warning = document.getElementById('warning')
 
-const intText = ['title', 'description']
+/* ***  Some values than app/Http/Requests/StoreIdeaRequest.php *** */
+const MIN_TEXT = 10
+const MAX_TEXT = 255
 
-console.log(requiredos)
 
 function updateButton() {
-  createBtn.disabled  = [...stepAndLinks].some(input => input.value.trim() !== '') || [...requiredos].some(input => input.value.trim() === '')
+  const checking = [...stepAndLinks].some(input => input.value.trim() !== '' || input.value.trim().length < MIN_TEXT && input.value.trim().length > MAX_TEXT) || [...requiredos].some(input => input.value.trim() === '' || input.value.trim().length < MIN_TEXT || input.value.trim().length > MAX_TEXT)
+
+  
+  createBtn.disabled = checking
+  warning.disabled = !checking
 }
+
 
 function checkUlr(texto) {
   const isUrl = /^(https?:\/\/)?([\w-]+\.)+[\w]{2,}(\/\S*)?$/i;
   document.getElementById('button-link').disabled = !isUrl.test(texto)
 }
 
-stepAndLinks.forEach(input => input.addEventListener('input', ()=> {
+stepAndLinks.forEach(input => input.addEventListener('input', () => {
     updateButton()
-  if(input.id==='new-link')
-    checkUlr(input.value)
+    if (input.id === 'new-link') checkUlr(input.value)
   }
-));
+))
+
+requiredos.forEach(requi => requi.addEventListener('input', updateButton))
 
 btnsPlus.forEach(btn => btn.addEventListener('click', updateButton))
-updateButton()
 
-// Parámetros de validación
+//updateButton()
+
+// Parámetros de validación Imagen
 const MAX_SIZE = 5 * 1024 * 1024
 const MAX_WIDTH = 1920
 const MAX_HEIGHT = 1600
@@ -66,6 +75,7 @@ dropArea.addEventListener("drop", e => {
   const file = e.dataTransfer.files[0]
   handleFile(file)
 })
+
 
 dropArea.addEventListener("click", () => fileInput.click())
 
