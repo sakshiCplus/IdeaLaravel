@@ -147,7 +147,6 @@ dropArea.addEventListener("drop", e => {
   handleFile(file)
 })
 
-
 dropArea.addEventListener("click", () => fileInput.click())
 
 dropArea.addEventListener(

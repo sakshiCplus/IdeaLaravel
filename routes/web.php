@@ -14,14 +14,15 @@
 
   Route::middleware('auth')->group(function () {
     Route::get('/ideas', [IdeaController::class, 'index'])->name('ideas.index');
+    Route::can('work-with','idea')->group(function () {
     Route::post('/ideas/store', [IdeaController::class, 'store'])->name('ideas.store');
     Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->name('ideas.show');
     Route::post('/ideas/{idea}', [IdeaController::class, 'destroy'])->name('ideas.destroy');
     Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit'])->name('ideas.edit');
     Route::post('/ideas/{idea}/update', [IdeaController::class, 'update'])->name('ideas.update');
     Route::patch('/steps/{step}', [StepController::class, 'update'])->name('step.upddate');
-
-    //***SessionController
+  });
+    /* *** SessionController *** */
     Route::post('/logout', [SessionsController::class, 'destroy'])->name('logout');
   });
 
