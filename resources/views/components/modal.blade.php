@@ -1,6 +1,7 @@
 @props(['name', 'title' => ''])
 
 <div
+  id="modal-form-container"
   x-data="{ show: true, name: @js($name) }"
   x-show="show"
   @open-modal.window="if($event.detail === name) show = true"

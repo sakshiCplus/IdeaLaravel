@@ -97,14 +97,14 @@
           <button type="submit" class="btn btn-outlined h-10 w-content" form="delete-image-form">Remove Image</button>
         </div>
       @endif
-      {{--************* STEPS FROM HERE ********************--}}
+      {{--^ ************* STEPS FROM HERE ********************--}}
       <x-form.repeater
         element="step"
         legend="Actionable Steps"
         placeholder="What needs to be done?"
       />
 
-      {{--******************* LINKS FROM HERE ********************--}}
+      {{-- ^******************* LINKS FROM HERE ********************--}}
       <x-form.repeater
         element="link"
         legend="Reference Links"
@@ -113,9 +113,9 @@
     </div>
     </div>
     <div class="flex justify-end gap-x-5 mt-4 pr-4">
-      {{-- *** BOTONES  ***  --}}
+      {{-- ^ BOTONES  ***  --}}
 
-      {{--? *** info buttons *** --}}
+      {{--  info buttons  --}}
       <button
         id="warning"
         class="bg-green-300/20 w-fit border border-green-600/50 px-2 py-1 rounded-md text-green-500 pointer-events-none disabled:hidden"
@@ -128,7 +128,7 @@
         disabled>
         🟡 this is the links and steps warn 🟡
       </button>
-      {{--? *** Action Buttons *** --}}
+      {{-- Action Buttons  --}}
       <button
         type="button"
         @click="$dispatch('close-modal')"
@@ -136,15 +136,17 @@
       >
         Cancel
       </button>
-      <button id="create-button"
+      <button id="action-button"
               type="submit"
               class="btn disabled:cursor-not-allowed disabled:opacity-50"
               disabled
       >
-        {{ $idea->exists ? "Edit Idea" : "Create" }}
+        {{ $idea->exists ? "Edit Idea" : "Create Idea" }}
       </button>
     </div>
   </form>
+
+{{-- ^  IMAGE FORM--}}
   @if($idea->image_path)
     <form method="POST" action="{{route('ideas.destroyImage',$idea)}}" id="delete-image-form">
       @csrf

@@ -5,6 +5,7 @@
               class="textarea"{{ $attributes }}
         >{{old($name,$value)}}</textarea>
   @else
+
     <input type="{{$type}}" class="input" id="{{$name}}" name="{{$name}}"
            value="{{old($name, $value)}}" {{ $attributes }}>
   @endif

@@ -8,67 +8,68 @@ const svg = dropArea.querySelector("svg")
 
 const inputStepAndLinks = document.querySelectorAll("input[data-control]")
 const btnsPlus = document.querySelectorAll("button[data-plus]")
-const createBtn = document.getElementById("create-button")
-const requiredos = document.querySelectorAll("[required]")
+const actionBtn = document.getElementById("action-button")
+const requiredFields = document.querySelectorAll("[required]")
 const warning = document.getElementById('warning')
 const warnStp = document.getElementById('warn-steps')
+const formContainer = document.getElementById("modal-form-container")
 
-/* ***  Some values than app/Http/Requests/IdeaRequest.php *** */
-const MIN_TEXT = 10
-const MAX_TEXT = 255
+const stepLinkSpreed = [...inputStepAndLinks]
+const requiredSpreed = [...requiredFields]
 
 const warningContent = warning.innerHTML;
 
-let warmMems  // Mesaje de tamaños
+/* ^  ***  Some values than app/Http/Requests/IdeaRequest.php *** */
+const MIN_TEXT = 10
+const MAX_TEXT = 255
 
+let warmMems  //^ Mesaje de tamaños*/
 
-const checkIsValid = (val) => {
-  return val >= MIN_TEXT && val <= MAX_TEXT
-}
-
-
-function inputIsBlock(bloqueo = false) {
-  for (const requi of requiredos) {
-    requi.disabled = bloqueo;
-  }
-  const allRequiredAreValid = [...requiredos].every(requi =>
-    checkIsValid(requi.value.length)
-  );
-
-  createBtn.disabled = !allRequiredAreValid;
-}
-
-function minTextLength(theLength, theId, theValue, index, isRequired = false) {
-  const isValid = checkIsValid(theLength)
-
-  btnsPlus.forEach(btn => btn.disabled = true)
-  warnStp.disabled = isValid;
-  warning.enabled = isValid
-  const suma = [...inputStepAndLinks].reduce((total, element) => {
-    return total + element.value.length;
-  }, 0);
-  inputIsBlock(suma)
-
-  if (theLength < MIN_TEXT) warmMems = `needs Min: ${MIN_TEXT}`
-  if (theLength > MAX_TEXT) warmMems = `has more than Max: ${MAX_TEXT}`
+const checkIsValidRequired = (val, theId=false) => {
+  const theMax = theId ? true : val <= MAX_TEXT  //^ not chequing MAX_TEXT for description field
+  const checker = val >= MIN_TEXT && theMax
+  actionBtn.disabled =  !checker
+  if (val < MIN_TEXT) warmMems = `needs Min: ${MIN_TEXT}`
+  if (val > MAX_TEXT) warmMems = `has more than Max: ${MAX_TEXT}`
   warnStp.innerHTML = ` 🔴 &nbsp The text ${warmMems} caracters &nbsp 🔴 `
-
-  if (isRequired) {
-    warning.innerHTML = ' 🟢 &nbsp;  Create button is activated now &nbsp; 🟢 '
-  } else {
-    warning.innerHTML = warningContent
-  }
-
-  if (theId === "new-link" && isValid) {
-    checkUlr(theValue)
-  } else if (theId === "new-step") {
-    warning.disabled = !isValid;
-    btnsPlus[index].disabled = !isValid;
-  }
-
+  return checker
 }
 
-function checkUlr(texto) {
+const checkStepAndLinks = (val, index) => {
+  const check =  val === 0 || (val >= MIN_TEXT && val <= MAX_TEXT)
+  console.log(btnsPlus[index].id)
+  actionBtn.disabled =  !check
+  if (check)  checkRequireds()
+  if(btnsPlus[index].id === 'button-link') {
+    checkUlr()
+    return
+  }
+  if(btnsPlus[index].id !== 'button-link')
+      btnsPlus[index].disabled = !check
+
+  warning.disabled = !check
+  warnStp.disabled = !warning.disabled
+  return check
+}
+//^ Cheching values when click in any place of form
+formContainer.addEventListener("click", (e) => {
+  checkRequireds()
+})
+
+function checkRequireds(){
+  requiredFields.forEach(field => {
+    checkIsValidRequired(field.value.length, field.name ==='description')
+  })
+}
+
+//^ Checkin valid length while typing in required fields.
+for(const field of requiredFields){
+  field.addEventListener('input', checkRequireds)
+}
+
+
+function checkUlr() {
+  const texto = document.getElementById("new-link").value
   const isUrl = /^https?:\/\/([\w-]+\.)+[\w]{2,}(\/\S*)?$/i;
 
   const noLink = !isUrl.test(texto.trim())
@@ -83,43 +84,57 @@ function checkUlr(texto) {
   warnStp.disabled = !warning.disabled
 }
 
-/*? ***  Title and Descripiton inputs *** */
-requiredos.forEach((requi, index) => requi.addEventListener('input', () => {
-  minTextLength(requi.value.length, requi.id, requi.value, index, true);
-}))
 
-inputStepAndLinks.forEach((input, index) => {
-  input.addEventListener('input', () => {
-    minTextLength(input.value.length, input.id, input.value, index);
-  });
-
-  input.addEventListener('click', () => {
-    inputStepAndLinks.forEach(other => {
-      if (other !== input) other.value = '';
-    });
-    warning.disabled = true;
-    warnStp.disabled = true;
-    inputIsBlock()
-    btnsPlus.forEach(btn => btn.disabled = true);
-  });
-});
+for (const [idx, field] of inputStepAndLinks.entries()) {
+  field.addEventListener('input', () => checkStepAndLinks(field.value.length, idx));
 
 
-btnsPlus.forEach(btn => btn.addEventListener('click', () => {
-  btn.disabled = true
-  warnStp.disabled = true
-  warning.disabled = true
-  inputIsBlock()
-}))
+  field.addEventListener('click', () => {
+    inputStepAndLinks.forEach((other,index) => {
+      if (other !== field) {
+              other.value = ''
+        btnsPlus[index].disabled = true
+      }
+    })
+      warnStp.disabled = true
+      warning.disabled = true
+
+  })
+}
+/*
+function minTextLength(theLength, theId, theValue, index, isRequired = false) {
+  const isValid = checkIsValidRequired(theLength, theId === 'description');
+
+  btnsPlus.forEach(btn => btn.disabled = true)
+  warnStp.disabled = isValid;
+  warning.enabled = isValid
+  const suma = [...inputStepAndLinks].reduce((total, element) => {
+    return total + element.value.length;
+  }, 0);
+
+  //inputIsBlock(suma)
+
+  if (theLength < MIN_TEXT) warmMems = `needs Min: ${MIN_TEXT}`
+  if (theLength > MAX_TEXT) warmMems = `has more than Max: ${MAX_TEXT}`
+  warnStp.innerHTML = ` 🔴 &nbsp The text ${warmMems} caracters &nbsp 🔴 `
+
+  if (isRequired) {
+    warning.innerHTML = ' 🟢 &nbsp;  Create button is activated now &nbsp; 🟢 '
+  } else {
+    warning.innerHTML = warningContent
+  }
+/*
 
 
-/* ***             Images Upload                              *** */
+
+
+//^ ------------  Images Upload ----------- */
 // Parámetros de validación Imagen
 const MAX_SIZE = 5 * 1024 * 1024
 const MAX_WIDTH = 1920
 const MAX_HEIGHT = 1600
 
-/* ---------- HELPERS ---------- */
+//^ ---------- HELPERS ---------- */
 
 function showError(msg) {
   if (!errorMsg) return

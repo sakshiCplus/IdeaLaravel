@@ -1,3 +1,4 @@
+{{--
 <div class="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4">
     <div class="w-full max-w-md border border-border rounded-2xl py-8 px-12">
         <div class="text-center">
@@ -7,3 +8,4 @@
         {{ $slot }}
     </div>
 </div>
+--}}
