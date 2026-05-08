@@ -1,5 +1,6 @@
+@props([
+    'code'=> 419,
+    'msg' => __('Page Expired'),
+    'title' =>" 419  | " .  __('Page Expired'),
+])
 @extends('errors::minimal')
-
-@section('title', __('Page Expired'))
-@section('code', '419')
-@section('message', __('Page Expired'))

@@ -1,5 +1,6 @@
+@props([
+    'code'=> 500,
+    'msg' =>__('Server Error'),
+    'title' =>" 500  | " . __('Server Error'),
+])
 @extends('errors::minimal')
-
-@section('title', __('Server Error'))
-@section('code', '500')
-@section('message', __('Server Error'))

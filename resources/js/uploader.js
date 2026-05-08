@@ -13,7 +13,7 @@ const requiredos = document.querySelectorAll("[required]")
 const warning = document.getElementById('warning')
 const warnStp = document.getElementById('warn-steps')
 
-/* ***  Some values than app/Http/Requests/StoreIdeaRequest.php *** */
+/* ***  Some values than app/Http/Requests/IdeaRequest.php *** */
 const MIN_TEXT = 10
 const MAX_TEXT = 255
 
@@ -38,13 +38,13 @@ function inputIsBlock(bloqueo = false) {
   createBtn.disabled = !allRequiredAreValid;
 }
 
-function minTextLength(theLength, theId, theValue,index, isRequired = false) {
+function minTextLength(theLength, theId, theValue, index, isRequired = false) {
   const isValid = checkIsValid(theLength)
 
   btnsPlus.forEach(btn => btn.disabled = true)
   warnStp.disabled = isValid;
   warning.enabled = isValid
-  const suma =[...inputStepAndLinks].reduce((total, element) => {
+  const suma = [...inputStepAndLinks].reduce((total, element) => {
     return total + element.value.length;
   }, 0);
   inputIsBlock(suma)
@@ -61,8 +61,8 @@ function minTextLength(theLength, theId, theValue,index, isRequired = false) {
 
   if (theId === "new-link" && isValid) {
     checkUlr(theValue)
-  } else if(theId === "new-step"){
-    warning.disabled=!isValid;
+  } else if (theId === "new-step") {
+    warning.disabled = !isValid;
     btnsPlus[index].disabled = !isValid;
   }
 
@@ -85,12 +85,12 @@ function checkUlr(texto) {
 
 /*? ***  Title and Descripiton inputs *** */
 requiredos.forEach((requi, index) => requi.addEventListener('input', () => {
-  minTextLength(requi.value.length, requi.id, requi.value,index, true);
+  minTextLength(requi.value.length, requi.id, requi.value, index, true);
 }))
 
-inputStepAndLinks.forEach((input,index) => {
+inputStepAndLinks.forEach((input, index) => {
   input.addEventListener('input', () => {
-    minTextLength(input.value.length, input.id, input.value,index);
+    minTextLength(input.value.length, input.id, input.value, index);
   });
 
   input.addEventListener('click', () => {

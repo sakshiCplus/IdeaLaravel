@@ -1,5 +1,6 @@
+@props([
+    'code'=> 403,
+    'msg' => __($exception->getMessage() ?: 'Forbidden'),
+    'title' =>" 403  | " . __($exception->getMessage() ?: 'Forbidden'),
+])
 @extends('errors::minimal')
-
-@section('title', __('Forbidden'))
-@section('code', '403')
-@section('message', __($exception->getMessage() ?: 'Forbidden'))

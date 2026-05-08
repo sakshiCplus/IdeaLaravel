@@ -6,10 +6,15 @@
         Back to Ideas
       </a>
       <div class="gap-x-3 flex items-center">
-        <a href="{{route('ideas.edit', $idea)}}" class="btn btn-outlined">
+        <button
+          x-data
+          class="btn btn-outlined"
+          data-test="edit-idea-button"
+          @click="$dispatch('open-modal', 'edit-idea')"
+        >
           <x-heroicon-o-arrow-top-right-on-square class="w-4"/>
           Edit
-        </a>
+        </button>
         <form action="{{route('ideas.destroy', $idea->id)}}" method="POST">
           @csrf
           <button type="submit" class="btn btn-outlined hover:text-red-500">Delete</button>
@@ -42,6 +47,9 @@
     @if($idea->links->count())
       <x-idea.repeater :variables="$idea->links" title="Idea Links" :content="'links'"/>
     @endif
+
+
+    <x-idea.modal :idea="$idea"/>
 
   </div>
 </x-layout.layout>
