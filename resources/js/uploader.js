@@ -19,70 +19,78 @@ const MAX_TEXT = 255
 
 const warningContent = warning.innerHTML;
 
-let warmMems
-let bloqueo
+let warmMems  // Mesaje de tamaños
 
-function inputBloque(bloqueo=false){
-  if( bloqueo ) {
-    requiredos.forEach(req => req.disabled = true)
-  }else{
-    requiredos.forEach(req => req.disabled = false)
-  }
+
+const checkIsValid = (val) => {
+  return val >= MIN_TEXT && val <= MAX_TEXT
 }
 
 
-function minTextLength (theLength, theId, theValue, isRequired = false ) {
-  const isValid = theLength >= MIN_TEXT && theLength <= MAX_TEXT
-  createBtn.disabled = isValid
-  btnsPlus.forEach(btn => btn.disabled = !isValid || isRequired)
-  warnStp.disabled = isValid ;
-  warning.disabled = !warnStp.disabled ;
-  bloqueo = inputStepAndLinks[0].value.length + inputStepAndLinks[1].value.length
-  inputBloque(bloqueo)
-
-
-
-
-  if(theLength <  MIN_TEXT)  warmMems = "Min: " + MIN_TEXT
-  if(theLength >  MAX_TEXT)  warmMems = "Max: " + MAX_TEXT
-  warnStp.innerHTML = ` 🔴 &nbsp The text is too ${warmMems} caracters &nbsp 🔴 `
-
-  if(isRequired) {
-    warning.innerHTML = ' 🟢 &nbsp;  Create button is activated now &nbsp; 🟢 '
-    warning.disabled = isValid
-  }else{
-    warning.innerHTML= warningContent
+function inputIsBlock(bloqueo = false) {
+  for (const requi of requiredos) {
+    requi.disabled = bloqueo;
   }
+  const allRequiredAreValid = [...requiredos].every(requi =>
+    checkIsValid(requi.value.length)
+  );
 
+  createBtn.disabled = !allRequiredAreValid;
+}
 
+function minTextLength(theLength, theId, theValue,index, isRequired = false) {
+  const isValid = checkIsValid(theLength)
+
+  btnsPlus.forEach(btn => btn.disabled = true)
+  warnStp.disabled = isValid;
+  warning.enabled = isValid
+  const suma =[...inputStepAndLinks].reduce((total, element) => {
+    return total + element.value.length;
+  }, 0);
+  inputIsBlock(suma)
+
+  if (theLength < MIN_TEXT) warmMems = `needs Min: ${MIN_TEXT}`
+  if (theLength > MAX_TEXT) warmMems = `has more than Max: ${MAX_TEXT}`
+  warnStp.innerHTML = ` 🔴 &nbsp The text ${warmMems} caracters &nbsp 🔴 `
+
+  if (isRequired) {
+    warning.innerHTML = ' 🟢 &nbsp;  Create button is activated now &nbsp; 🟢 '
+  } else {
+    warning.innerHTML = warningContent
+  }
 
   if (theId === "new-link" && isValid) {
     checkUlr(theValue)
+  } else if(theId === "new-step"){
+    warning.disabled=!isValid;
+    btnsPlus[index].disabled = !isValid;
   }
+
 }
 
 function checkUlr(texto) {
   const isUrl = /^https?:\/\/([\w-]+\.)+[\w]{2,}(\/\S*)?$/i;
-  texto=texto.trim()
-  document.getElementById('button-link').disabled = !isUrl.test(texto)
 
-  if (!isUrl.test(texto)) {
+  const noLink = !isUrl.test(texto.trim())
+  document.getElementById('button-link').disabled = noLink
+
+  if (noLink) {
     warnStp.innerHTML = " 🔴 &nbsp; &nbsp;  This text is not a valid URL &nbsp; &nbsp; 🔴 "
     warning.disabled = true
-  }else {
+  } else {
     warning.disabled = false
   }
   warnStp.disabled = !warning.disabled
-
 }
+
 /*? ***  Title and Descripiton inputs *** */
-requiredos.forEach(requi => requi.addEventListener('input', () => {
-  minTextLength(requi.value.length, requi.id, requi.value, true);
+requiredos.forEach((requi, index) => requi.addEventListener('input', () => {
+  minTextLength(requi.value.length, requi.id, requi.value,index, true);
 }))
 
-inputStepAndLinks.forEach( input => {
+inputStepAndLinks.forEach((input,index) => {
   input.addEventListener('input', () => {
-    minTextLength(input.value.length, input.id, input.value);
+    minTextLength(input.value.length, input.id, input.value,index);
   });
 
   input.addEventListener('click', () => {
@@ -91,19 +99,21 @@ inputStepAndLinks.forEach( input => {
     });
     warning.disabled = true;
     warnStp.disabled = true;
-    inputBloque()
+    inputIsBlock()
     btnsPlus.forEach(btn => btn.disabled = true);
   });
 });
 
+
 btnsPlus.forEach(btn => btn.addEventListener('click', () => {
-  warnStp.disabled = true;
+  btn.disabled = true
+  warnStp.disabled = true
   warning.disabled = true
+  inputIsBlock()
 }))
 
 
-//updateButton()
-
+/* ***             Images Upload                              *** */
 // Parámetros de validación Imagen
 const MAX_SIZE = 5 * 1024 * 1024
 const MAX_WIDTH = 1920
@@ -128,7 +138,7 @@ function resetInput() {
   fileInput.value = ""
 }
 
-;["dragenter", "dragover", "dragleave", "drop"].forEach(name => {
+["dragenter", "dragover", "dragleave", "drop"].forEach(name => {
   dropArea.addEventListener(name, e => e.preventDefault())
 })
 

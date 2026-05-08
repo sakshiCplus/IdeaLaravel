@@ -58,7 +58,7 @@
             {{ $items }}.push({{ $newItem }}.trim());
             {{ $newItem }} = ''
        "
-        :disabled="!{{$newItem}}.trim().length"
+        disabled="disabled"
         data-plus
       class="
       border border-border rounded-full p-1 group cursor-pointer
