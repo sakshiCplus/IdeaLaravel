@@ -18,6 +18,9 @@ class CreateIdea
   }
 
 
+  /**
+   * @throws \Throwable
+   */
   public function handle(array $attributes): void
   {
 
@@ -33,10 +36,8 @@ class CreateIdea
     $steps = collect($attributes['steps'] ?? [])->map(fn($step) => ['description' => $step]);
 
     DB::transaction(function () use ($data, $steps) {
-
       $idea = $this->user->ideas()->create($data);
       $idea->steps()->createMany($steps);
-
     });
   }
 }

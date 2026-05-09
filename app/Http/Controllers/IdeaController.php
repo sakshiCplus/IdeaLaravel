@@ -11,6 +11,7 @@ use App\IdeaStatus;
 use App\Models\Idea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use JetBrains\PhpStorm\NoReturn;
 
 class IdeaController extends Controller
@@ -69,6 +70,9 @@ class IdeaController extends Controller
     //
   }
 
+  /**
+   * @throws \Throwable
+   */
   #[NoReturn]
   public function store(IdeaRequest $request, CreateIdea $action)
   {
@@ -104,12 +108,13 @@ class IdeaController extends Controller
 
   public function destroyImage(Idea $idea)
   {
+    Storage::disk('public')->delete($idea->image_path);
     $idea->update(['image_path' => null]);
     return back();
   }
 
   public function update(IdeaRequest $request, Idea $idea, UpdateIdea $action)
   {
-    $action->handle($request->safe->all(), $idea);
+    return $action->handle($request->safe()->all(), $idea);
   }
 }
