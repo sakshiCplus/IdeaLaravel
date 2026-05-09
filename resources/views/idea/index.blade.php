@@ -157,6 +157,3 @@
 
   </div>
 </x-layout>
-
-
-@vite('resources/js/uploader.js')

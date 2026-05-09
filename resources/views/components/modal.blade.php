@@ -2,7 +2,7 @@
 
 <div
   id="modal-form-container"
-  x-data="{ show: true, name: @js($name) }"
+  x-data="{ show: false, name: @js($name) }"
   x-show="show"
   @open-modal.window="if($event.detail === name) show = true"
   @close-modal="show = false"

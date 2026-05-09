@@ -128,6 +128,7 @@
         disabled>
         🟡 this is the links and steps warn 🟡
       </button>
+
       {{-- Action Buttons  --}}
       <button
         type="button"
@@ -139,7 +140,7 @@
       <button id="action-button"
               type="submit"
               class="btn disabled:cursor-not-allowed disabled:opacity-50"
-              disabled
+            disabled
       >
         {{ $idea->exists ? "Edit Idea" : "Create Idea" }}
       </button>
@@ -154,4 +155,5 @@
     </form>
   @endif
 </x-modal>
+
 @vite(['resources/js/uploader.js'])
