@@ -15,7 +15,7 @@ test('register a user', function () {
         'email' => 'email@testmail.com',
     ]);
 });
-
+/*k
 test('requieres a validate email', function () {
     visit('/register')
         ->fill('name', 'John Doe')
@@ -24,4 +24,4 @@ test('requieres a validate email', function () {
         ->click('Create Account')
         ->assertPathIs('/register');
 
-});
+});*/

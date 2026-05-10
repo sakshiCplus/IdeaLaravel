@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\IdeaController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionsController;
 use App\Http\Controllers\StepController;
@@ -15,6 +16,8 @@ Route::redirect('/', '/ideas');
 Route::middleware('auth')->group(function () {
   Route::get('/ideas', [IdeaController::class, 'index'])->name('ideas.index');
   Route::post('/ideas/store', [IdeaController::class, 'store'])->name('ideas.store');
+  Route::get('/profile/edit',[ProfileController::class,'edit'])->name('profile.edit');
+  Route::patch('/profile/upate',[ProfileController::class,'update'])->name('profile.update');
   Route::can('work-with', 'idea')->group(function () {
     Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->name('ideas.show');
     Route::post('/ideas/{idea}', [IdeaController::class, 'destroy'])->name('ideas.destroy');
