@@ -16,8 +16,8 @@ Route::redirect('/', '/ideas');
 Route::middleware('auth')->group(function () {
   Route::get('/ideas', [IdeaController::class, 'index'])->name('ideas.index');
   Route::post('/ideas/store', [IdeaController::class, 'store'])->name('ideas.store');
-  Route::get('/profile/edit',[ProfileController::class,'edit'])->name('profile.edit');
-  Route::patch('/profile/upate',[ProfileController::class,'update'])->name('profile.update');
+  Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+  Route::patch('/profile/upate', [ProfilweController::class, 'update'])->name('profile.update');
   Route::can('work-with', 'idea')->group(function () {
     Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->name('ideas.show');
     Route::post('/ideas/{idea}', [IdeaController::class, 'destroy'])->name('ideas.destroy');
