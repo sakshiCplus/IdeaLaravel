@@ -38,7 +38,7 @@
         <p class="text-xs text-muted-foreground">{{ $idea->created_at->diffForHumans() }}</p>
       </div>
 
-      <div class="mt-5 ">{{ $idea->description }}</div>
+      <div class="mt-5 description">{!! $idea->description !!}</div>
     </div>
 
     @if($idea->steps->count())
