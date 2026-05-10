@@ -52,7 +52,7 @@
         </button>
         <button
           class="px-6 py-3 bg-linear-to-r from-blue-600 to-purple-600 text-white rounded-xl shadow-lg hover:shadow-2xl hover:shadow-purple-500/50 transform hover:-translate-y-0.5 transition-all duration-300">
-          Save
+          Update Account
         </button>
       </div>
     </div>
