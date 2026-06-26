@@ -48,9 +48,11 @@
         </div>
         <div class="flex gap-6 w-full items-center justify-center">
           <button
-            class="px-6 py-3 bg-linear-to-r from-purple-600 to-blue-600 text-white rounded-xl shadow-lg hover:shadow-2xl hover:shadow-blue-500/50 transform hover:-translate-y-0.5 transition-all duration-300">
-            Cancel
-          </button>
+    type="submit"
+    form="profile-cancel"
+    class="px-6 py-3 bg-linear-to-r from-purple-600 to-blue-600 text-white rounded-xl shadow-lg hover:shadow-2xl hover:shadow-blue-500/50 transform hover:-translate-y-0.5 transition-all duration-300">
+    Cancel
+</button>
           <button
             class="px-6 py-3 bg-linear-to-r from-blue-600 to-purple-600 text-white rounded-xl shadow-lg hover:shadow-2xl hover:shadow-purple-500/50 transform hover:-translate-y-0.5 transition-all duration-300">
             Update Account
@@ -59,4 +61,6 @@
       </div>
     </form>
   </div>
+
+ <form id="profile-cancel" action="{{ route('ideas.index') }}" method="GET"></form>
 </x-layout.layout>

@@ -10,7 +10,7 @@
       @click="$dispatch('open-modal', 'create-idea')"
       is="button"
       type="button"
-      class="mt-10 cursor-pointer h-32 w-full text-left">
+      class="mt-2 cursor-pointer h-32 w-full text-left">
       <p>What's the idea?</p>
     </x-card>
     {{-- *** MODAL *** --}}

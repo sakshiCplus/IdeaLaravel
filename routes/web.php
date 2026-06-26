@@ -17,15 +17,16 @@ Route::middleware('auth')->group(function () {
   Route::get('/ideas', [IdeaController::class, 'index'])->name('ideas.index');
   Route::post('/ideas/store', [IdeaController::class, 'store'])->name('ideas.store');
   Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
-  Route::patch('/profile/upate', [ProfilweController::class, 'update'])->name('profile.update');
+  Route::patch('/profile/upate', [ProfileController::class, 'update'])->name('profile.update');
   Route::can('work-with', 'idea')->group(function () {
     Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->name('ideas.show');
     Route::post('/ideas/{idea}', [IdeaController::class, 'destroy'])->name('ideas.destroy');
     Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit'])->name('ideas.edit');
     Route::patch('/ideas/{idea}/update', [IdeaController::class, 'update'])->name('ideas.update');
-    Route::patch('/steps/{step}', [StepController::class, 'update'])->name('step.upddate');
     Route::delete('/ideas/{idea}/image', [IdeaController::class, 'destroyImage'])->name('ideas.destroyImage');
   });
+
+    Route::patch('/steps/{step}', [StepController::class, 'update'])->name('step.upddate')->middleware('auth');
   /* *** SessionController *** */
   Route::post('/logout', [SessionsController::class, 'destroy'])->name('logout');
 });
@@ -37,5 +38,5 @@ Route::middleware('guest')->group(function () {
   Route::post('/login', [SessionsController::class, 'store']);
 });
 Route::get('/trigger-500', function () {
-  throw new Exception('Esto es un error interno del servidor intencional.');
+  throw new Exception('This is an intentional internal server error.');
 });
